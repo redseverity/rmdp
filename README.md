@@ -70,9 +70,24 @@ rmdp ./report.pdf ~/Documents /mnt/backup
 # Find duplicates of a reference folder inside another folder
 rmdp ./organized_photos ~/Downloads
 
-# Ignore directories and permanently delete duplicates
-rmdp --exclude ".git,node_modules,tmp" --delete ./projects
+# Exclude simple directory or file names
+rmdp -e ".git,node_modules,tmp" ./projects
 
+# Exclude files matching a regex pattern
+rmdp -e '\.md$' ./teste
+
+# Exclude directories or multiple targets using regex
+rmdp -e '(^|/)(node_modules|\.git)(/|$)' ./projects
+
+# Permanently delete duplicates with short flag (-d)
+rmdp -d ./my_folder
+
+# Combine simple exclusion and permanent deletion
+rmdp --exclude "tmp,cache" --delete ./projects
+
+# Show version or help
+rmdp -v
+rmdp -h
 ```
 
 ## Project Structure
